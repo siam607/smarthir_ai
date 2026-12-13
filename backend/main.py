@@ -3,11 +3,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api.resume import router as resume_router
+from backend.api.matching import router as matching_router
 
-
-# ==========================================
-# APPLICATION CONFIGURATION
-# ==========================================
 
 app = FastAPI(
     title="SmartHire AI API",
@@ -18,10 +15,6 @@ app = FastAPI(
     version="1.0.0",
 )
 
-
-# ==========================================
-# CORS CONFIGURATION
-# ==========================================
 
 app.add_middleware(
     CORSMiddleware,
@@ -37,16 +30,9 @@ app.add_middleware(
 )
 
 
-# ==========================================
-# API ROUTER REGISTRATION
-# ==========================================
-
 app.include_router(resume_router)
+app.include_router(matching_router)
 
-
-# ==========================================
-# ROOT ENDPOINT
-# ==========================================
 
 @app.get("/", tags=["General"])
 def root():
@@ -59,10 +45,6 @@ def root():
         "health_check": "/health",
     }
 
-
-# ==========================================
-# HEALTH CHECK ENDPOINT
-# ==========================================
 
 @app.get("/health", tags=["General"])
 def health_check():
