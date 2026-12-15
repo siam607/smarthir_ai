@@ -1,0 +1,167 @@
+
+body {
+    background: #f4f7fb;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background: #14213d;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    letter-spacing: 0.3px;
+}
+
+.hero-section h1 {
+    color: #14213d;
+    font-weight: 750;
+    font-size: clamp(27px, 4vw, 38px);
+}
+
+.hero-section p {
+    color: #64748b;
+    margin-top: 12px;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-card h4 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #14213d;
+    margin-bottom: 15px;
+}
+
+.form-control {
+    border-color: #dbe2ea;
+    padding: 12px;
+}
+
+.form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.btn {
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.result-placeholder {
+    color: #94a3b8;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 9px;
+    padding: 18px;
+}
+
+.info-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #edf0f5;
+    overflow-wrap: anywhere;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.info-value {
+    color: #1e293b;
+    font-weight: 500;
+    margin-top: 3px;
+}
+
+.record-card {
+    background: #f8fafc;
+    border: 1px solid #e5eaf2;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    color: #334155;
+    font-size: 14px;
+}
+
+.record-field {
+    margin: 3px 0;
+}
+
+.record-field strong {
+    color: #475569;
+    text-transform: capitalize;
+}
+
+.score-circle {
+    width: 145px;
+    height: 145px;
+    border: 9px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.score-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: #1d4ed8;
+}
+
+.skill-tag {
+    display: inline-block;
+    padding: 7px 12px;
+    margin: 5px 4px;
+    border-radius: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.skill-match {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.skill-missing {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+footer {
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .navbar-text {
+        font-size: 12px;
+    }
+
+    .score-circle {
+        width: 125px;
+        height: 125px;
+    }
+}
