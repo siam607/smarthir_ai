@@ -16,15 +16,6 @@ const matchResults = document.getElementById("matchResults");
 const mlResults = document.getElementById("mlResults");
 
 
-function showMessage(element, message, type = "info") {
-    element.innerHTML = `
-        <div class="alert alert-${type}">
-            ${message}
-        </div>
-    `;
-}
-
-
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -36,19 +27,34 @@ function escapeHTML(value) {
 }
 
 
-// Display skill tags
-function displayList(items) {
+function showMessage(element, message, type = "info") {
+    element.innerHTML = `
+        <div class="alert alert-${type}">
+            ${message}
+        </div>
+    `;
+}
+
+
+// Display separate skill tags
+function displayList(items, extraClass = "") {
     if (!Array.isArray(items) || items.length === 0) {
         return "<span class='text-muted'>Not identified</span>";
     }
 
-    return items.map(item =>
-        `<span class="skill-tag">${escapeHTML(item)}</span>`
-    ).join("");
+    return `
+        <div class="skill-list">
+            ${items.map(item => `
+                <span class="skill-tag ${extraClass}">
+                    ${escapeHTML(item)}
+                </span>
+            `).join("\n")}
+        </div>
+    `;
 }
 
 
-// Format nested objects and arrays
+// Format education and experience fields
 function formatValue(value) {
     if (Array.isArray(value)) {
         return value.map(formatValue).join(", ");
@@ -58,8 +64,12 @@ function formatValue(value) {
         return Object.entries(value)
             .map(([key, val]) => `
                 <div class="record-field">
-                    <strong>${escapeHTML(key.replace(/_/g, " "))}:</strong>
-                    ${formatValue(val)}
+                    <strong>${escapeHTML(
+                        key.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase())
+                    )}:</strong>
+                    ${val === null || val === ""
+                        ? "Not identified"
+                        : formatValue(val)}
                 </div>
             `)
             .join("");
@@ -69,7 +79,6 @@ function formatValue(value) {
 }
 
 
-// Display education and experience records
 function formatRecords(items) {
     if (!Array.isArray(items) || items.length === 0) {
         return "<span class='text-muted'>Not identified</span>";
@@ -93,7 +102,7 @@ function displayCandidate(info) {
         <div class="info-item">
             <div class="info-label">Candidate Name</div>
             <div class="info-value">
-                ${escapeHTML(info.name || "Not identified")}
+                ${escapeHTML(info.candidate_name || info.name || "Not identified")}
             </div>
         </div>
 
@@ -184,11 +193,7 @@ uploadBtn.addEventListener("click", async () => {
         mlBtn.disabled = false;
 
     } catch (error) {
-        showMessage(
-            uploadStatus,
-            escapeHTML(error.message),
-            "danger"
-        );
+        showMessage(uploadStatus, escapeHTML(error.message), "danger");
     } finally {
         uploadBtn.disabled = false;
         uploadBtn.textContent = "Analyze Resume";
@@ -278,11 +283,7 @@ matchBtn.addEventListener("click", async () => {
 
             <h6>Missing Skills</h6>
             <div class="mb-3">
-                ${Array.isArray(data.missing_skills) && data.missing_skills.length
-                    ? data.missing_skills.map(skill =>
-                        `<span class="skill-tag skill-missing">${escapeHTML(skill)}</span>`
-                    ).join("")
-                    : "None"}
+                ${displayList(data.missing_skills, "skill-missing")}
             </div>
 
             <p class="text-muted small">

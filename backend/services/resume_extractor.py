@@ -47,7 +47,6 @@ def clean_lines(text: str) -> list:
 
 
 def extract_candidate_name(lines: list) -> str | None:
-
     excluded = {
         "resume", "curriculum vitae",
         "personal information", "personal details",
@@ -56,7 +55,6 @@ def extract_candidate_name(lines: list) -> str | None:
     }
 
     for line in lines[:12]:
-
         candidate = line.strip(" :-")
 
         if candidate.lower() in excluded:
@@ -84,7 +82,6 @@ def extract_candidate_name(lines: list) -> str | None:
 
 
 def extract_email(text: str) -> str | None:
-
     match = re.search(
         r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
         text
@@ -94,7 +91,6 @@ def extract_email(text: str) -> str | None:
 
 
 def extract_phone(text: str) -> str | None:
-
     matches = re.findall(
         r"(?<!\d)(?:\+?88[- ]?)?01[3-9](?:[- ]?\d){8}(?!\d)",
         text
@@ -107,11 +103,9 @@ def extract_phone(text: str) -> str | None:
 
 
 def extract_skills(text: str) -> list:
-
     found_skills = []
 
     for skill in SKILL_KEYWORDS:
-
         pattern = (
             r"(?<!\w)"
             + re.escape(skill)
@@ -125,17 +119,14 @@ def extract_skills(text: str) -> list:
 
 
 def extract_education(lines: list) -> list:
-    """Extract education records without mixing nearby records."""
+    """Extract education records and correctly identify passing years."""
 
     education = []
 
     degree_pattern = re.compile(
-        r"\b(?:B\.?\s*S\.?\s*C\.?|"
-        r"M\.?\s*S\.?\s*C\.?|"
-        r"Bachelor|Master|Diploma|"
-        r"Ph\.?D|Associate|SSC|HSC|"
-        r"Secondary School Certificate|"
-        r"Higher Secondary Certificate)\b",
+        r"\b(?:B\.?\s*S\.?\s*C\.?|M\.?\s*S\.?\s*C\.?|"
+        r"Bachelor|Master|Diploma|Ph\.?D|Associate|SSC|HSC|"
+        r"Secondary School Certificate|Higher Secondary Certificate)\b",
         re.IGNORECASE
     )
 
@@ -174,32 +165,25 @@ def extract_education(lines: list) -> list:
         year = None
 
         for nearby in block:
-
             if institution_pattern.search(nearby):
                 institution = nearby
                 break
 
         for nearby in block:
-
             result_match = result_pattern.search(nearby)
-
             if result_match:
                 result = result_match.group(1)
                 break
 
-        ongoing = bool(
-            re.search(
-                r"\b(?:running|ongoing|currently studying|present)\b",
-                degree_line,
-                re.IGNORECASE
-            )
-        )
+        ongoing = bool(re.search(
+            r"\b(?:running|ongoing|currently studying|present)\b",
+            degree_line,
+            re.IGNORECASE
+        ))
 
         if not ongoing:
-
             for nearby in block:
 
-                # Explicit passing year
                 explicit_year = re.search(
                     r"Passing\s+Year\s*:?\s*((?:19|20)\d{2})",
                     nearby,
@@ -210,7 +194,19 @@ def extract_education(lines: list) -> list:
                     year = explicit_year.group(1)
                     break
 
-                # Date range: take the ending year
+                month_range = re.search(
+                    r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+                    r"[a-z]*\s+(?:19|20)\d{2}\s*[-–]\s*"
+                    r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+                    r"[a-z]*\s+((?:19|20)\d{2})\b",
+                    nearby,
+                    re.IGNORECASE
+                )
+
+                if month_range:
+                    year = month_range.group(1)
+                    break
+
                 date_range = re.search(
                     r"\b((?:19|20)\d{2})\s*[-–]\s*"
                     r"((?:19|20)\d{2})\b",
@@ -221,7 +217,6 @@ def extract_education(lines: list) -> list:
                     year = date_range.group(2)
                     break
 
-                # Single year fallback
                 single_year = re.search(
                     r"\b((?:19|20)\d{2})\b",
                     nearby
@@ -309,7 +304,6 @@ def extract_experience(lines: list) -> list:
         )
 
         if onsite_index is not None:
-
             if onsite_index == 0:
                 continue
 
@@ -320,9 +314,7 @@ def extract_experience(lines: list) -> list:
                 if onsite_index + 1 < len(previous_lines)
                 else None
             )
-
         else:
-
             company = previous_lines[-2]
             designation = previous_lines[-1]
 
