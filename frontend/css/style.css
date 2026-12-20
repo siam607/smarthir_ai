@@ -23,3 +23,26 @@
     background-color: #fde8e7;
     color: #b42318;
 }
+/* SmartHire AI - Skill Tags Fix */
+#candidateInfo .skill-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    gap: 10px !important;
+    margin-top: 10px;
+}
+
+#candidateInfo .skill-tag {
+    display: inline-flex !important;
+    align-items: center;
+    width: auto !important;
+    padding: 7px 12px !important;
+    margin: 0 !important;
+    border-radius: 20px;
+    background-color: #e8f0fe;
+    color: #174ea6;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
