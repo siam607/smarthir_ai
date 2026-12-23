@@ -1,4 +1,3 @@
-
 # AI Usage Documentation
 
 ## Project Information
@@ -13,9 +12,9 @@
 
 ## 1. Purpose of AI Usage
 
-AI-assisted tools were used during the development of SmartHire AI to support implementation, debugging, documentation, and code improvement.
+AI-assisted tools were used during the development of SmartHire AI to support software development, problem-solving, debugging, testing, and documentation.
 
-The developer reviewed, tested, and integrated the generated suggestions into the project.
+These tools provided suggestions and technical guidance. The developer reviewed, modified, tested, and integrated the relevant suggestions into the final application.
 
 ## 2. AI-Assisted Development Areas
 
@@ -23,53 +22,95 @@ AI tools were used as development assistance in the following areas:
 
 - Project architecture and folder structure planning.
 - Python and FastAPI implementation guidance.
-- Resume text extraction and information parsing logic.
-- Job description and resume skill matching implementation.
-- TF-IDF and Logistic Regression pipeline development.
-- Frontend HTML, CSS, Bootstrap, and JavaScript assistance.
-- Unit testing and debugging support.
-- Docker configuration and project documentation preparation.
+- PDF resume text extraction and candidate information parsing.
+- Resume and job description skill-matching logic.
+- TF-IDF text feature extraction and Logistic Regression implementation.
+- Frontend development using HTML, CSS, Bootstrap, and JavaScript.
+- Unit testing, debugging, and error resolution.
+- Docker and Docker Compose configuration preparation.
+- README and project documentation improvement.
 
 ## 3. Machine Learning Implementation
 
-The project includes an experimental machine learning pipeline using:
+SmartHire AI includes an experimental machine learning pipeline developed using:
 
 - TF-IDF for text feature extraction.
 - Logistic Regression for binary classification.
 - Scikit-learn for model training and evaluation.
+- Stratified train-test splitting.
+- Five-fold stratified cross-validation.
 - Accuracy, Precision, Recall, F1-score, and Confusion Matrix for evaluation.
 
-The demonstration dataset contains 24 synthetic labeled examples.
+### Dataset Information
 
-Initial evaluation resulted in an F1-score of 0.00 on the held-out test set. This indicates that the current model requires further development and validation.
+The current demonstration dataset contains 500 synthetic labeled examples:
 
-AI-assisted coding does not replace model training, testing, or independent evaluation.
+| Category | Samples |
+|---|---:|
+| Good Match | 250 |
+| Low Match | 250 |
+| Total | 500 |
+
+### Model Evaluation Results
+
+Five-fold cross-validation:
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 90.00% |
+| Precision | 91.25% |
+| Recall | 88.80% |
+| F1-score | 89.86% |
+
+Out-of-fold evaluation:
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 90.00% |
+| Precision | 90.98% |
+| Recall | 88.80% |
+| F1-score | 89.88% |
+
+**Important Limitation:** The dataset is synthetically generated using predefined templates and labeling rules. These evaluation results measure performance on the demonstration dataset only and do not establish real-world hiring performance or generalization.
+
+Further validation using diverse, independently collected and human-labeled resume and job-description data is necessary.
+
+AI-assisted coding does not replace actual model training, testing, or independent evaluation.
 
 ## 4. Human Review and Verification
 
-The developer is responsible for:
+The developer is responsible for the implementation and verification of the project.
+
+Verification activities include:
 
 - Reviewing and modifying AI-assisted code.
-- Running application tests.
-- Checking API responses.
-- Verifying resume extraction and matching results.
-- Evaluating model performance.
+- Running automated tests using Pytest.
+- Checking API responses and application functionality.
+- Verifying PDF resume extraction.
+- Testing keyword-based job matching.
+- Testing experimental ML predictions.
+- Evaluating model performance using classification metrics.
 - Reviewing generated documentation.
+
+The project test suite currently passes 11 automated tests.
 
 ## 5. Limitations and Responsible AI
 
-SmartHire AI is an experimental recruitment support system.
+SmartHire AI is an experimental recruitment decision-support application.
 
-- It does not automatically hire or reject candidates.
-- Match scores indicate technical skill overlap only.
-- ML predictions are experimental and must not be treated as reliable hiring decisions.
-- Model confidence is not equivalent to accuracy.
-- Human review is required before making recruitment decisions.
+- It does not automatically hire, shortlist, or reject candidates.
+- Match scores represent technical skill overlap only.
+- ML predictions are experimental and based on synthetic demonstration data.
+- Model confidence is not equivalent to verified prediction accuracy.
+- Human review is required for all recruitment decisions.
 - Protected personal attributes should not be used for candidate ranking.
 - Resume information should be handled securely and only for its intended purpose.
+- The system should not be considered a replacement for professional recruitment judgment.
 
 ## 6. Transparency Statement
 
-AI-assisted tools supported parts of the software development process. The developer remains responsible for the project's implementation, testing, evaluation, and final deliverables.
+AI-assisted tools supported selected parts of the software development process, including coding guidance, debugging, testing support, and documentation.
 
-The machine learning model's limitations are explicitly documented to avoid misleading users.
+The developer remains responsible for the project's architecture, implementation, testing, evaluation, and final deliverables.
+
+The limitations of the machine learning model and synthetic dataset are explicitly documented to promote transparency and responsible use of AI.
