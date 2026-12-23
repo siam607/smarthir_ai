@@ -14,7 +14,11 @@ from backend.ml.preprocessing import prepare_text
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
-DATASET_PATH = BASE_DIR / "data" / "raw" / "resume_job_matches.csv"
+# Use the new 500-row dataset
+DATASET_PATH = (
+    BASE_DIR / "data" / "raw" / "resume_job_matches_500.csv"
+)
+
 MODEL_PATH = BASE_DIR / "models" / "resume_job_matcher.joblib"
 
 
@@ -36,7 +40,15 @@ def train_model():
     if not required_columns.issubset(df.columns):
         raise ValueError("Dataset columns are incomplete.")
 
-    df = df.dropna(subset=list(required_columns))
+    df = df.dropna(subset=list(required_columns)).copy()
+
+    if df.empty:
+        raise ValueError("Dataset is empty after removing missing values.")
+
+    df["label"] = df["label"].astype(int)
+
+    if set(df["label"].unique()) != {0, 1}:
+        raise ValueError("Dataset must contain both label classes: 0 and 1.")
 
     df["text"] = df.apply(
         lambda row: prepare_text(
@@ -47,10 +59,7 @@ def train_model():
     )
 
     X = df["text"]
-    y = df["label"].astype(int)
-
-    if y.nunique() != 2:
-        raise ValueError("Dataset must contain both label classes.")
+    y = df["label"]
 
     X_train, X_test, y_train, y_test = train_test_split(
         X,
@@ -88,11 +97,17 @@ def train_model():
 
     joblib.dump(model, MODEL_PATH)
 
+    print("\n========== MODEL TRAINING ==========")
     print("Model training completed successfully.")
+    print(f"Dataset: {DATASET_PATH.name}")
     print(f"Total samples: {len(df)}")
     print(f"Training samples: {len(X_train)}")
     print(f"Testing samples: {len(X_test)}")
-    print(f"Model saved at: {MODEL_PATH}")
+
+    print("\nLabel Distribution:")
+    print(y.value_counts().sort_index())
+
+    print(f"\nModel saved at: {MODEL_PATH}")
 
     return model, X_test, y_test
 
